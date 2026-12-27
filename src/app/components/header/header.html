@@ -1,14 +1,35 @@
 <header class="site-header" role="banner">
   <div class="header-container">
-    <a href="#inicio" class="brand-link" aria-label="Página inicial">
+    <a
+      [routerLink]="['/']"
+      fragment="inicio"
+      class="brand-link"
+      [attr.aria-label]="i18n.t().nav.homeAria"
+    >
       <span class="brand-text">{{ i18n.t().brand }}</span>
     </a>
 
     <div class="header-actions">
-      <nav class="desktop-nav" aria-label="Navegação principal">
+      <nav class="desktop-nav" [attr.aria-label]="i18n.t().nav.mainAria">
         <ul class="nav-list">
           <li>
-            <a href="#projetos" class="nav-link">{{ i18n.t().nav.projects }}</a>
+            <a [routerLink]="['/']" fragment="projetos" class="nav-link">
+              {{ i18n.t().nav.projects }}
+            </a>
+          </li>
+          <li>
+            <a [routerLink]="['/']" fragment="experiencia" class="nav-link">
+              {{ i18n.t().nav.experience }}
+            </a>
+          </li>
+          <li>
+            <a
+              [routerLink]="['/artigos']"
+              routerLinkActive="active"
+              class="nav-link"
+            >
+              {{ i18n.t().nav.articles }}
+            </a>
           </li>
           <li>
             <a
@@ -39,4 +60,28 @@
       </div>
     </div>
   </div>
+
+  <nav class="mobile-nav" [attr.aria-label]="i18n.t().nav.mobileAria">
+    <ul class="mobile-nav-list">
+      <li>
+        <a [routerLink]="['/']" fragment="projetos" class="mobile-nav-link">
+          {{ i18n.t().nav.projects }}
+        </a>
+      </li>
+      <li>
+        <a [routerLink]="['/']" fragment="experiencia" class="mobile-nav-link">
+          {{ i18n.t().nav.experience }}
+        </a>
+      </li>
+      <li>
+        <a
+          [routerLink]="['/artigos']"
+          routerLinkActive="active"
+          class="mobile-nav-link"
+        >
+          {{ i18n.t().nav.articles }}
+        </a>
+      </li>
+    </ul>
+  </nav>
 </header>

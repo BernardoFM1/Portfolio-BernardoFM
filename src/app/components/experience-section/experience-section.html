@@ -1,0 +1,70 @@
+<section
+  id="experiencia"
+  class="experience-section"
+  aria-labelledby="experience-heading"
+>
+  <div class="section-header">
+    <h2 id="experience-heading" class="section-title">
+      {{ i18n.t().experience.sectionTitle }}
+    </h2>
+  </div>
+
+  <div class="experience-groups">
+    <div class="experience-group">
+      <h3 class="subsection-title">{{ i18n.t().experience.workHeading }}</h3>
+
+      <ol class="timeline-list">
+        @for (item of i18n.t().experience.work; track item.role + item.period) {
+          <li class="timeline-entry">
+            <div class="entry-period-col">
+              <p class="entry-period">{{ item.period }}</p>
+              <p class="entry-location">{{ item.location }}</p>
+            </div>
+
+            <div class="entry-body">
+              <h4 class="entry-role">{{ item.role }}</h4>
+              <p class="entry-org">
+                {{ item.organization }}
+                @if (item.type) {
+                  <span class="entry-type">({{ item.type }})</span>
+                }
+              </p>
+
+              <ul class="entry-highlights">
+                @for (point of item.highlights; track point) {
+                  <li class="highlight-item">{{ point }}</li>
+                }
+              </ul>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+
+    <div class="experience-group">
+      <h3 class="subsection-title">{{ i18n.t().experience.educationHeading }}</h3>
+
+      <ol class="timeline-list">
+        @for (edu of i18n.t().experience.education; track edu.course + edu.period) {
+          <li class="timeline-entry">
+            <div class="entry-period-col">
+              <p class="entry-period">{{ edu.period }}</p>
+              <p class="entry-location">{{ edu.location }}</p>
+            </div>
+
+            <div class="entry-body">
+              <h4 class="entry-role">{{ edu.course }}</h4>
+              <p class="entry-org">{{ edu.institution }}</p>
+
+              <ul class="entry-highlights">
+                @for (point of edu.highlights; track point) {
+                  <li class="highlight-item">{{ point }}</li>
+                }
+              </ul>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>

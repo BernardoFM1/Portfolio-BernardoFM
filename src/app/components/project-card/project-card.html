@@ -12,8 +12,18 @@
 
     <p class="card-summary">{{ project().summary }}</p>
 
-    @if (technologies().length > 0) {
-      <p class="card-tech">{{ technologies().join(' · ') }}</p>
+    @if (technologies().length > 0 || formattedUpdatedAt()) {
+      <div class="card-meta">
+        @if (technologies().length > 0) {
+          <p class="card-tech">{{ technologies().join(' · ') }}</p>
+        }
+        @if (formattedUpdatedAt()) {
+          <span class="card-updated">
+            {{ i18n.t().projects.updatedLabel }}
+            <time [attr.datetime]="project().pushedAt">{{ formattedUpdatedAt() }}</time>
+          </span>
+        }
+      </div>
     }
 
     <div class="card-actions">

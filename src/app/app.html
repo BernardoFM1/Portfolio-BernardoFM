@@ -1,10 +1,59 @@
 <div class="site-wrapper">
-  <app-header></app-header>
+  <app-header [githubUrl]="githubUrl()" [contactUrl]="contactUrl()"></app-header>
 
   <main id="main-content" class="site-main">
     <div class="main-container">
-      <app-profile-hero></app-profile-hero>
-      <app-project-carousel></app-project-carousel>
+      <router-outlet></router-outlet>
     </div>
   </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <span class="footer-brand">{{ i18n.t().brand }}</span>
+
+      <nav class="footer-nav" [attr.aria-label]="i18n.t().footer.navAria">
+        <ul class="footer-nav-list">
+          <li>
+            <a [routerLink]="['/']" fragment="projetos" class="footer-link">
+              {{ i18n.t().nav.projects }}
+            </a>
+          </li>
+          <li>
+            <a [routerLink]="['/']" fragment="experiencia" class="footer-link">
+              {{ i18n.t().nav.experience }}
+            </a>
+          </li>
+          <li>
+            <a
+              [routerLink]="['/artigos']"
+              routerLinkActive="active"
+              class="footer-link"
+            >
+              {{ i18n.t().nav.articles }}
+            </a>
+          </li>
+          <li>
+            <a
+              [href]="githubUrl()"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link"
+            >
+              {{ i18n.t().nav.github }}
+            </a>
+          </li>
+          <li>
+            <a
+              [href]="contactUrl()"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link"
+            >
+              {{ i18n.t().nav.contact }}
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
 </div>
