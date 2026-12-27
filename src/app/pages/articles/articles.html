@@ -1,0 +1,64 @@
+<section class="articles-page" aria-labelledby="articles-page-heading">
+  <header class="page-header">
+    <h1 id="articles-page-heading" class="page-title">
+      {{ i18n.t().articles.pageTitle }}
+    </h1>
+  </header>
+
+  @if (articles().length === 0) {
+    <div class="articles-empty">
+      <h2 class="empty-title">{{ i18n.t().articles.emptyTitle }}</h2>
+      <p class="empty-description">{{ i18n.t().articles.emptyDescription }}</p>
+      <a
+        [href]="githubUrl()"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="empty-link"
+      >
+        {{ i18n.t().articles.emptyCta }}
+      </a>
+    </div>
+  } @else {
+    <ul class="articles-list">
+      @for (article of articles(); track article.slug) {
+        <li class="article-row">
+          <div class="article-meta-col">
+            <time class="article-date" [attr.datetime]="article.publishedAt">
+              {{ formatPublished(article.publishedAt) }}
+            </time>
+            <span class="article-reading-time">
+              {{ article.readingTimeMinutes }} {{ i18n.t().articles.readingTimeSuffix }}
+            </span>
+          </div>
+
+          <div class="article-body-col">
+            <div class="article-title-row">
+              <h2 class="article-title">
+                <a [routerLink]="['/artigos', article.slug]" class="article-title-link">
+                  {{ article.title }}
+                </a>
+              </h2>
+              @if (languageNotice(article); as notice) {
+                <span class="lang-notice">{{ notice }}</span>
+              }
+            </div>
+
+            <p class="article-summary">{{ article.summary }}</p>
+
+            @if (article.tags.length > 0) {
+              <ul class="article-tags" aria-label="Tags">
+                @for (tag of article.tags; track tag) {
+                  <li class="article-tag">{{ tag }}</li>
+                }
+              </ul>
+            }
+
+            <a [routerLink]="['/artigos', article.slug]" class="article-read-link">
+              {{ i18n.t().articles.readArticle }}
+            </a>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

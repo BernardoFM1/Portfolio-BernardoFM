@@ -1,0 +1,83 @@
+@if (projects().length > 0) {
+  <div
+    class="project-list-block"
+    role="region"
+    [attr.aria-label]="i18n.t().projects.aria.listRegion"
+  >
+    <div class="list-header">
+      <h3 class="list-heading">{{ i18n.t().projects.listTitle }}</h3>
+      <span class="list-count" aria-hidden="true">{{ projects().length }}</span>
+    </div>
+
+    <ul class="project-ledger">
+      @for (project of projects(); track project.slug) {
+        <li class="ledger-item">
+          <div class="ledger-main">
+            <div class="ledger-title-row">
+              <h4 class="ledger-title">{{ project.title }}</h4>
+              @if (i18n.t().projects.ptNotice) {
+                <span class="pt-notice">{{ i18n.t().projects.ptNotice }}</span>
+              }
+            </div>
+
+            <p class="ledger-summary">{{ project.summary }}</p>
+
+            <div class="ledger-actions">
+              <a
+                [href]="project.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ledger-link primary-link"
+              >
+                {{ i18n.t().projects.viewOnGithub }}
+              </a>
+              <a
+                [href]="project.url + '#readme'"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ledger-link secondary-link"
+              >
+                {{ i18n.t().projects.readReadme }}
+              </a>
+            </div>
+          </div>
+
+          <dl class="ledger-meta">
+            @if (project.languages.length > 0) {
+              <div class="meta-group">
+                <dt class="meta-label">{{ i18n.t().projects.languagesLabel }}</dt>
+                <dd class="meta-values">
+                  @for (lang of project.languages; track lang) {
+                    <span class="meta-tag tag-lang">{{ lang }}</span>
+                  }
+                </dd>
+              </div>
+            }
+
+            @if (project.topics.length > 0) {
+              <div class="meta-group">
+                <dt class="meta-label">{{ i18n.t().projects.topicsLabel }}</dt>
+                <dd class="meta-values">
+                  @for (topic of project.topics; track topic) {
+                    <span class="meta-tag tag-topic">{{ formatTopic(topic) }}</span>
+                  }
+                </dd>
+              </div>
+            }
+
+            @if (project.pushedAt) {
+              <div class="meta-group">
+                <dt class="meta-label">{{ i18n.t().projects.updatedLabel }}</dt>
+                <dd class="meta-date">
+                  <time [attr.datetime]="project.pushedAt">
+                    {{ formatUpdated(project.pushedAt) }}
+                  </time>
+                </dd>
+              </div>
+            }
+          </dl>
+        </li>
+      }
+    </ul>
+  </div>
+}

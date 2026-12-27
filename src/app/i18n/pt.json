@@ -2,8 +2,13 @@
   "brand": "Bernardo Fernando",
   "nav": {
     "projects": "Projetos",
+    "experience": "Experiência",
+    "articles": "Artigos",
     "github": "GitHub",
-    "contact": "Contato"
+    "contact": "Contato",
+    "homeAria": "Página inicial",
+    "mainAria": "Navegação principal",
+    "mobileAria": "Navegação por seções"
   },
   "hero": {
     "photoPlaceholder": "[sua foto]",
@@ -18,13 +23,86 @@
     "viewOnGithub": "Ver no GitHub →",
     "readReadme": "Ler README",
     "ptNotice": "",
+    "listTitle": "Todos os projetos",
+    "updatedLabel": "Atualizado em",
+    "languagesLabel": "Linguagens",
+    "topicsLabel": "Tópicos",
     "aria": {
       "region": "Carrossel de projetos",
       "prev": "Projeto anterior",
       "next": "Próximo projeto",
       "featured": "Projeto em destaque",
-      "neighbor": "Projeto vizinho"
+      "neighbor": "Projeto vizinho",
+      "listRegion": "Lista detalhada de projetos"
     }
+  },
+  "experience": {
+    "sectionTitle": "EXPERIÊNCIA",
+    "workHeading": "Experiência Profissional",
+    "educationHeading": "Formação Acadêmica",
+    "work": [
+      {
+        "organization": "CSN",
+        "location": "Volta Redonda, RJ",
+        "role": "Eletricista de Manutenção",
+        "type": "Tempo Integral",
+        "period": "Jun 2025 – Set 2026",
+        "highlights": [
+          "Diagnostiquei e corrigi falhas em manutenção corretiva sob pressão, resolvendo os problemas das pessoas de forma ágil e mantendo a operação em funcionamento.",
+          "Trabalhei em equipe com liderança direta e outros técnicos, dividindo tarefas e comunicando o andamento dos atendimentos."
+        ]
+      },
+      {
+        "organization": "CSN",
+        "location": "Volta Redonda, RJ",
+        "role": "Estagiário de Automação Industrial",
+        "type": "",
+        "period": "Mar 2024 – Jan 2025",
+        "highlights": [
+          "Refiz todas as telas de IHM (operação e controle) da minha área, com foco em usabilidade, reduzindo falhas operacionais causadas por erros de interpretação visual dos operadores.",
+          "Controlei o inventário de equipamentos da área (cartões de CLP de fabricantes como Siemens e Rockwell, telas de IHM, servidores e PCs) com contagens periódicas em planilhas, dando visibilidade do estoque disponível para reposição."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "institution": "Instituto Federal do Rio de Janeiro (IFRJ) – Campus Pinheiral",
+        "location": "Pinheiral, RJ",
+        "course": "Licenciatura em Computação (4º período)",
+        "period": "Abr 2025 – Dez 2028",
+        "highlights": [
+          "Estruturas de Dados, Algoritmos, POO com Java e C#, Arquitetura de Computadores e modelagem de bancos relacionais (SQL).",
+          "Atividades de desenvolvimento web com HTML, CSS, JavaScript e Bootstrap.",
+          "Redes de Computadores I (em andamento): servidores, IIS, controlador de domínio, endereçamento IP e divisão de sub-redes, e funções de roteador e switch."
+        ]
+      },
+      {
+        "institution": "Instituto Federal do Rio de Janeiro (IFRJ) – Campus Volta Redonda",
+        "location": "Volta Redonda, RJ",
+        "course": "Técnico em Automação Industrial",
+        "period": "Set 2021 – Jan 2025",
+        "highlights": [
+          "Programação em Ladder, instrumentação e tratamento de dados reais de metrologia (coleta, cálculo e estruturação em Excel)."
+        ]
+      }
+    ]
+  },
+  "articles": {
+    "sectionTitle": "ARTIGOS",
+    "pageTitle": "Artigos",
+    "emptyTitle": "Em breve",
+    "emptyDescription": "Ainda não há artigos publicados. Este espaço vai reunir textos sobre backend, C#, ASP.NET Core e notas técnicas de projetos.",
+    "emptyCta": "Acompanhar repositórios no GitHub",
+    "readArticle": "Ler artigo",
+    "readingTimeSuffix": "min de leitura",
+    "backToArticles": "Voltar para artigos",
+    "notFoundTitle": "Artigo não encontrado",
+    "notFoundDescription": "O artigo solicitado não existe ou ainda não foi publicado.",
+    "ptNotice": "Conteúdo em português",
+    "enNotice": "Conteúdo em inglês"
+  },
+  "footer": {
+    "navAria": "Navegação do rodapé"
   },
   "langToggle": {
     "groupAria": "Seletor de idioma",

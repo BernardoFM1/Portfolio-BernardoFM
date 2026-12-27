@@ -2,8 +2,13 @@
   "brand": "Bernardo Fernando",
   "nav": {
     "projects": "Projects",
+    "experience": "Experience",
+    "articles": "Articles",
     "github": "GitHub",
-    "contact": "Contact"
+    "contact": "Contact",
+    "homeAria": "Home page",
+    "mainAria": "Main navigation",
+    "mobileAria": "Section navigation"
   },
   "hero": {
     "photoPlaceholder": "[your photo]",
@@ -18,13 +23,86 @@
     "viewOnGithub": "View on GitHub →",
     "readReadme": "Read README",
     "ptNotice": "Conteúdo em português",
+    "listTitle": "All projects",
+    "updatedLabel": "Updated",
+    "languagesLabel": "Languages",
+    "topicsLabel": "Topics",
     "aria": {
       "region": "Projects carousel",
       "prev": "Previous project",
       "next": "Next project",
       "featured": "Featured project",
-      "neighbor": "Neighbor project"
+      "neighbor": "Neighbor project",
+      "listRegion": "Detailed projects list"
     }
+  },
+  "experience": {
+    "sectionTitle": "EXPERIENCE",
+    "workHeading": "Work Experience",
+    "educationHeading": "Education",
+    "work": [
+      {
+        "organization": "CSN",
+        "location": "Volta Redonda, RJ",
+        "role": "Maintenance Electrician",
+        "type": "Full-time",
+        "period": "Jun 2025 – Sep 2026",
+        "highlights": [
+          "Diagnosed and resolved faults during corrective maintenance under pressure, solving operational issues promptly to keep production running.",
+          "Collaborated with direct supervisors and fellow technicians, dividing tasks and communicating maintenance progress."
+        ]
+      },
+      {
+        "organization": "CSN",
+        "location": "Volta Redonda, RJ",
+        "role": "Industrial Automation Intern",
+        "type": "",
+        "period": "Mar 2024 – Jan 2025",
+        "highlights": [
+          "Redesigned all HMI (operation and control) screens in my area with a focus on usability, reducing operational errors caused by visual misinterpretation.",
+          "Managed the area's equipment inventory (Siemens and Rockwell PLC cards, HMI displays, servers, and PCs) through periodic spreadsheet audits, ensuring clear visibility of replacement stock."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "institution": "Instituto Federal do Rio de Janeiro (IFRJ) – Campus Pinheiral",
+        "location": "Pinheiral, RJ",
+        "course": "B.Sc. in Computing (4th semester)",
+        "period": "Apr 2025 – Dec 2028",
+        "highlights": [
+          "Data Structures, Algorithms, Object-Oriented Programming with Java and C#, Computer Architecture, and Relational Database Modeling (SQL).",
+          "Web development coursework using HTML, CSS, JavaScript, and Bootstrap.",
+          "Computer Networks I (in progress): servers, IIS, domain controllers, IP addressing and subnetting, and router/switch functions."
+        ]
+      },
+      {
+        "institution": "Instituto Federal do Rio de Janeiro (IFRJ) – Campus Volta Redonda",
+        "location": "Volta Redonda, RJ",
+        "course": "Technical Diploma in Industrial Automation",
+        "period": "Sep 2021 – Jan 2025",
+        "highlights": [
+          "Ladder logic programming, instrumentation, and processing real metrology data (collection, calculation, and structuring in Excel)."
+        ]
+      }
+    ]
+  },
+  "articles": {
+    "sectionTitle": "ARTICLES",
+    "pageTitle": "Articles",
+    "emptyTitle": "Coming soon",
+    "emptyDescription": "No published articles yet. This space will gather notes on backend engineering, C#, ASP.NET Core, and project learnings.",
+    "emptyCta": "Follow repositories on GitHub",
+    "readArticle": "Read article",
+    "readingTimeSuffix": "min read",
+    "backToArticles": "Back to articles",
+    "notFoundTitle": "Article not found",
+    "notFoundDescription": "The requested article does not exist or has not been published yet.",
+    "ptNotice": "Content in Portuguese",
+    "enNotice": "Content in English"
+  },
+  "footer": {
+    "navAria": "Footer navigation"
   },
   "langToggle": {
     "groupAria": "Language selector",

@@ -1,0 +1,83 @@
+<div class="article-page">
+  <nav class="article-breadcrumb" [attr.aria-label]="i18n.t().articles.backToArticles">
+    <a [routerLink]="['/artigos']" class="back-link">
+      <span aria-hidden="true">&larr;</span>
+      <span>{{ i18n.t().articles.backToArticles }}</span>
+    </a>
+  </nav>
+
+  @if (article(); as item) {
+    <article class="article-content">
+      <header class="article-header">
+        <div class="article-meta">
+          <time class="meta-date" [attr.datetime]="item.publishedAt">
+            {{ formattedDate() }}
+          </time>
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          <span class="meta-reading-time">
+            {{ item.readingTimeMinutes }} {{ i18n.t().articles.readingTimeSuffix }}
+          </span>
+          @if (languageNotice(); as notice) {
+            <span class="lang-notice">{{ notice }}</span>
+          }
+        </div>
+
+        <h1 class="article-title">{{ item.title }}</h1>
+        <p class="article-lead">{{ item.summary }}</p>
+
+        @if (item.tags.length > 0) {
+          <ul class="article-tags" aria-label="Tags">
+            @for (tag of item.tags; track tag) {
+              <li class="article-tag">{{ tag }}</li>
+            }
+          </ul>
+        }
+      </header>
+
+      <div class="article-body">
+        @for (block of item.content; track $index) {
+          @switch (block.type) {
+            @case ('paragraph') {
+              <p class="body-paragraph">{{ block.text }}</p>
+            }
+            @case ('heading') {
+              @if (block.level === 2) {
+                <h2 class="body-h2">{{ block.text }}</h2>
+              } @else {
+                <h3 class="body-h3">{{ block.text }}</h3>
+              }
+            }
+            @case ('code') {
+              <div class="code-block">
+                @if (block.language) {
+                  <span class="code-lang">{{ block.language }}</span>
+                }
+                <pre class="code-pre"><code>{{ block.code }}</code></pre>
+              </div>
+            }
+            @case ('list') {
+              <ul class="body-list">
+                @for (entry of block.items; track entry) {
+                  <li>{{ entry }}</li>
+                }
+              </ul>
+            }
+            @case ('quote') {
+              <blockquote class="body-quote">{{ block.text }}</blockquote>
+            }
+          }
+        }
+      </div>
+    </article>
+  } @else {
+    <section class="article-not-found" aria-labelledby="not-found-title">
+      <h1 id="not-found-title" class="not-found-title">
+        {{ i18n.t().articles.notFoundTitle }}
+      </h1>
+      <p class="not-found-description">{{ i18n.t().articles.notFoundDescription }}</p>
+      <a [routerLink]="['/artigos']" class="not-found-link">
+        {{ i18n.t().articles.backToArticles }}
+      </a>
+    </section>
+  }
+</div>

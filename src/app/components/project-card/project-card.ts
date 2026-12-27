@@ -1,6 +1,7 @@
 import { Component, computed, inject, input, output } from '@angular/core';
 import { ProjectItem } from '../../models/project.model';
 import { TranslationService } from '../../services/translation.service';
+import { formatIsoDate } from '../../utils/date-formatter';
 import { getProjectTechnologies } from '../../utils/tech-formatter';
 
 @Component({
@@ -20,6 +21,9 @@ export class ProjectCard {
   readonly selectCard = output<void>();
 
   readonly technologies = computed(() => getProjectTechnologies(this.project()));
+  readonly formattedUpdatedAt = computed(() =>
+    formatIsoDate(this.project().pushedAt, this.i18n.currentLang(), 'month-year'),
+  );
 
   onNeighborClick(): void {
     if (this.variant() === 'neighbor') {

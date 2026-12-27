@@ -2,11 +2,12 @@ import { Component, HostListener, computed, inject, signal } from '@angular/core
 import { ProjectsService } from '../../services/projects.service';
 import { TranslationService } from '../../services/translation.service';
 import { ProjectCard } from '../project-card/project-card';
+import { ProjectList } from '../project-list/project-list';
 
 @Component({
   selector: 'app-project-carousel',
   standalone: true,
-  imports: [ProjectCard],
+  imports: [ProjectCard, ProjectList],
   templateUrl: './project-carousel.html',
   styleUrl: './project-carousel.css',
 })
